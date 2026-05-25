@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SMII - Systeme Medical Intelligent Integre</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigation principale">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M16 3 27 8v8c0 7-4.6 11.4-11 13C9.6 27.4 5 23 5 16V8l11-5Z" />
+              <path d="M16 8v16M9.5 16h13" />
+            </svg>
+          </div>
+          <div>
+            <strong>SMII</strong>
+            <span>Sante predictive</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="navList">
+          <button class="nav-item active" data-view="overview" type="button">
+            <span class="nav-icon">⌂</span>
+            Vue globale
+          </button>
+          <button class="nav-item" data-view="patient" type="button">
+            <span class="nav-icon">♡</span>
+            Patient connecte
+          </button>
+          <button class="nav-item" data-view="ai" type="button">
+            <span class="nav-icon">✦</span>
+            IA clinique
+          </button>
+          <button class="nav-item" data-view="telemed" type="button">
+            <span class="nav-icon">◉</span>
+            Telemedecine
+          </button>
+          <button class="nav-item" data-view="hospital" type="button">
+            <span class="nav-icon">▦</span>
+            Hopital automatise
+          </button>
+          <button class="nav-item" data-view="security" type="button">
+            <span class="nav-icon">✓</span>
+            Traitements securises
+          </button>
+          <button class="nav-item" data-view="records" type="button">
+            <span class="nav-icon">≡</span>
+            Dossier unifie
+          </button>
+        </nav>
+
+        <div class="system-health">
+          <span>Etat systeme</span>
+          <strong id="systemHealth">Operationnel</strong>
+          <div class="health-meter"><span id="healthMeter"></span></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Ecosysteme medical intelligent integre</p>
+            <h1>Centre de coordination IA sante</h1>
+          </div>
+          <div class="top-actions">
+            <label class="select-label" for="patientSelect">Patient actif</label>
+            <select id="patientSelect" aria-label="Choisir un patient"></select>
+            <button class="icon-button" id="simulateBtn" type="button" title="Simuler une nouvelle mesure" aria-label="Simuler une nouvelle mesure">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4v6h6M20 20v-6h-6" />
+                <path d="M20 9A8 8 0 0 0 6.3 5.2L4 10M4 15a8 8 0 0 0 13.7 3.8L20 14" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="alert-strip" id="alertStrip" aria-live="polite"></section>
+
+        <section class="view active" id="overview" aria-labelledby="overviewTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Vue globale</p>
+              <h2 id="overviewTitle">Surveillance continue et coordination des soins</h2>
+            </div>
+            <span class="live-pill"><span></span> Donnees temps reel</span>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span>Patients suivis</span>
+              <strong id="patientsCount">0</strong>
+              <small>capteurs IoT actifs</small>
+            </article>
+            <article class="metric-card">
+              <span>Risque moyen</span>
+              <strong id="avgRisk">0%</strong>
+              <small>score IA consolide</small>
+            </article>
+            <article class="metric-card">
+              <span>Alertes ouvertes</span>
+              <strong id="openAlerts">0</strong>
+              <small>priorite clinique</small>
+            </article>
+            <article class="metric-card">
+              <span>Automatisations</span>
+              <strong id="automationScore">0%</strong>
+              <small>flux hospitaliers</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h3>Carte du parcours medical intelligent</h3>
+                  <p>De la collecte patient jusqu'a la decision humaine supervisee.</p>
+                </div>
+              </div>
+              <div class="ecosystem-map" aria-label="Architecture du systeme">
+                <div class="node patient-node">Patient<br />connecte</div>
+                <div class="node data-node">Donnees<br />medicales</div>
+                <div class="node core-node">IA centrale<br />clinique</div>
+                <div class="node doctor-node">Medecin<br />superviseur</div>
+                <div class="node mini-node n1">IoT</div>
+                <div class="node mini-node n2">DME</div>
+                <div class="node mini-node n3">Robots</div>
+                <div class="node mini-node n4">Pharmacie</div>
+                <svg class="map-lines" viewBox="0 0 900 320" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M135 160 C250 60 320 70 430 160" />
+                  <path d="M135 160 C250 260 320 250 430 160" />
+                  <path d="M430 160 C550 55 650 70 760 160" />
+                  <path d="M430 160 C550 265 650 250 760 160" />
+                  <path d="M430 160 C420 80 360 40 300 60" />
+                  <path d="M430 160 C455 92 535 55 610 75" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Priorites IA</h3>
+                  <p>Classement automatique des risques.</p>
+                </div>
+              </div>
+              <div class="priority-list" id="priorityList"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Flux temps reel</h3>
+                  <p>Evenements entrants du systeme.</p>
+                </div>
+              </div>
+              <div class="event-feed" id="eventFeed"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="patient" aria-labelledby="patientTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Couche patient</p>
+              <h2 id="patientTitle">Monitoring continu multi-capteurs</h2>
+            </div>
+            <button class="primary-button" id="intensifyBtn" type="button">Surveillance renforcee</button>
+          </div>
+
+          <div class="patient-layout">
+            <article class="patient-profile">
+              <div class="avatar-visual" aria-hidden="true">
+                <div class="pulse-ring"></div>
+                <svg viewBox="0 0 160 200">
+                  <circle cx="80" cy="42" r="26" />
+                  <path d="M42 125c6-34 24-54 38-54s32 20 38 54l9 55H33l9-55Z" />
+                  <path d="M80 83v45M56 118h48" />
+                </svg>
+              </div>
+              <div>
+                <p class="eyebrow">Profil actif</p>
+                <h3 id="patientName">-</h3>
+                <p id="patientSummary">-</p>
+              </div>
+              <div class="risk-gauge" style="--risk: 0">
+                <span id="riskScore">0%</span>
+                <small>risque IA</small>
+              </div>
+            </article>
+
+            <article class="panel vitals-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Constantes vitales</h3>
+                  <p>Mesures issues des objets connectes.</p>
+                </div>
+              </div>
+              <div class="vitals-grid" id="vitalsGrid"></div>
+            </article>
+
+            <article class="panel chart-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Tendance 24h</h3>
+                  <p>Evolution simulee du patient selectionne.</p>
+                </div>
+              </div>
+              <canvas id="trendCanvas" width="920" height="340" aria-label="Courbes de tendance"></canvas>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="ai" aria-labelledby="aiTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">IA centrale medicale</p>
+              <h2 id="aiTitle">Detection precoce, prediction et personnalisation</h2>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Analyse predictive</h3>
+                  <p>Scores construits a partir du dossier, des capteurs et du contexte.</p>
+                </div>
+              </div>
+              <div class="risk-breakdown" id="riskBreakdown"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Plan personnalise</h3>
+                  <p>Recommandations a valider par le clinicien.</p>
+                </div>
+              </div>
+              <div class="care-plan" id="carePlan"></div>
+            </article>
+          </div>
+
+          <article class="panel decision-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Assistant clinique IA</h3>
+                <p>Synthese decisionnelle pour gagner du temps medical.</p>
+              </div>
+            </div>
+            <div class="decision-grid">
+              <div>
+                <label for="symptomInput">Symptomes declares</label>
+                <textarea id="symptomInput" rows="5" placeholder="Ex. essoufflement, fatigue, palpitations nocturnes..."></textarea>
+                <button class="primary-button" id="analyzeSymptomsBtn" type="button">Analyser</button>
+              </div>
+              <div class="ai-output" id="aiOutput" aria-live="polite"></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="telemed" aria-labelledby="telemedTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Acces distant aux soins</p>
+              <h2 id="telemedTitle">Teleconsultation intelligente et triage</h2>
+            </div>
+            <button class="primary-button" id="scheduleBtn" type="button">Programmer une teleconsultation</button>
+          </div>
+
+          <div class="telemed-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Pre-consultation IA</h3>
+                  <p>Collecte les symptomes, trie l'urgence et prepare le medecin.</p>
+                </div>
+              </div>
+              <form class="triage-form" id="triageForm">
+                <label>Motif principal
+                  <select id="triageReason">
+                    <option>Douleur thoracique</option>
+                    <option>Glycemie instable</option>
+                    <option>Essoufflement</option>
+                    <option>Renouvellement ordonnance</option>
+                  </select>
+                </label>
+                <label>Intensite
+                  <input id="triageIntensity" type="range" min="1" max="10" value="6" />
+                </label>
+                <label>Message patient
+                  <textarea id="triageMessage" rows="4" placeholder="Decrire l'evolution et les signes observes"></textarea>
+                </label>
+                <button class="primary-button" type="submit">Evaluer le triage</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Resultat du triage</h3>
+                  <p>Urgence, synthese et actions proposees.</p>
+                </div>
+              </div>
+              <div class="triage-result" id="triageResult"></div>
+            </article>
+
+            <article class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h3>Planning de soins a distance</h3>
+                  <p>Coordination des medecins, infirmiers, pharmacies et patients.</p>
+                </div>
+              </div>
+              <div class="timeline" id="telemedTimeline"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="hospital" aria-labelledby="hospitalTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Automatisation hospitaliere</p>
+              <h2 id="hospitalTitle">Robots, pharmacie automatisee et flux logistiques</h2>
+            </div>
+          </div>
+
+          <div class="hospital-grid">
+            <article class="panel robot-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Flotte robotique</h3>
+                  <p>Transport, assistance patient et preparation des doses.</p>
+                </div>
+              </div>
+              <div class="robot-stage" aria-hidden="true">
+                <div class="robot-track"></div>
+                <div class="robot-bot">
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="station s-a">Pharmacie</div>
+                <div class="station s-b">Laboratoire</div>
+                <div class="station s-c">Unite soins</div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Missions en cours</h3>
+                  <p>Priorisation automatique par criticite.</p>
+                </div>
+              </div>
+              <div class="task-list" id="robotTasks"></div>
+            </article>
+
+            <article class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h3>Interopérabilite</h3>
+                  <p>Connexion entre hopitaux, laboratoires, pharmacies, objets et medecins.</p>
+                </div>
+              </div>
+              <div class="interop-grid" id="interopGrid"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="security" aria-labelledby="securityTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Securisation des traitements</p>
+              <h2 id="securityTitle">Verification des prescriptions avant validation</h2>
+            </div>
+          </div>
+
+          <div class="security-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Controle medicamenteux</h3>
+                  <p>Interactions, allergies, fonction renale et surdosage.</p>
+                </div>
+              </div>
+              <form class="med-form" id="medForm">
+                <label>Medicament a ajouter
+                  <select id="medSelect">
+                    <option>Furosemide</option>
+                    <option>Ibuprofene</option>
+                    <option>Metformine</option>
+                    <option>Spironolactone</option>
+                    <option>Warfarine</option>
+                  </select>
+                </label>
+                <label>Dose quotidienne
+                  <input id="doseInput" type="number" min="1" max="5000" value="40" />
+                </label>
+                <button class="primary-button" type="submit">Verifier</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Verdict IA</h3>
+                  <p>Decision proposee au medecin superviseur.</p>
+                </div>
+              </div>
+              <div class="med-verdict" id="medVerdict"></div>
+            </article>
+
+            <article class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h3>Barriere de securite active</h3>
+                  <p>Controles effectues avant administration.</p>
+                </div>
+              </div>
+              <div class="safety-checks" id="safetyChecks"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="records" aria-labelledby="recordsTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Dossier medical unifie</p>
+              <h2 id="recordsTitle">Une source de verite clinique partagee</h2>
+            </div>
+            <button class="primary-button" id="exportBtn" type="button">Generer synthese</button>
+          </div>
+
+          <div class="records-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Dossier actif</h3>
+                  <p>Historique, biologie, prescriptions et monitoring.</p>
+                </div>
+              </div>
+              <div class="record-stack" id="recordStack"></div>
+            </article>
+            <article class="panel summary-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Synthese automatique</h3>
+                  <p>Resume clinique pret pour la consultation.</p>
+                </div>
+              </div>
+              <div class="clinical-summary" id="clinicalSummary"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
